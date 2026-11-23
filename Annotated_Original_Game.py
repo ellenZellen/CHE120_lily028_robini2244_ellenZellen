@@ -83,18 +83,24 @@ def getRandomChests(numChests):#This function is to randomly generate the positi
             chests.append(newChest)
     return chests
 
+#Lines 87- annotated by RI
+#The isOnBoard function uses the cooridines and the dimentions of the board to determine if they exist on the board. 
 def isOnBoard(x, y):
     # Return True if the coordinates are on the board; otherwise, return False.
+    #The and function and Boolean function make sure that both coordinates exist on the board.
     return x >= 0 and x <= 59 and y >= 0 and y <= 14
 
+#The makeMove function will change the board based on the x and y coordinates imputed when making a move.
 def makeMove(board, chests, x, y):
     # Change the board data structure with a sonar device character. Remove treasure chests from the chests list as they are found.
     # Return False if this is an invalid move.
     # Otherwise, return the string of the result of this move.
-    smallestDistance = 100 # Any chest will be closer than 100.
+    #Any chest will be closer than 100.
+    smallestDistance = 100 
+    #Use the Pythagorean theorem and the horizontal distance from the nearest chest, cx-x, and the vertical distance from the nearest chest, cy-y. 
     for cx, cy in chests:
         distance = math.sqrt((cx - x) * (cx - x) + (cy - y) * (cy - y))
-
+        #The loop will find the distance from the sonar device and each chest. The if function will compare each of these distances and assign smallestDistance to the distance from the closest chest. 
         if distance < smallestDistance: # We want the closest treasure chest.
             smallestDistance = distance
 
@@ -102,32 +108,48 @@ def makeMove(board, chests, x, y):
 
     if smallestDistance == 0:
         # xy is directly on a treasure chest!
+        #Once a chest if found, use the remove() function to remove its coordinates from the chest data structure.
         chests.remove([x, y])
+        #Return message indicating the chest has been found
         return 'You have found a sunken treasure chest!'
     else:
         if smallestDistance < 10:
+            #If the distance to the closest chest is less than 10, that coordinate on the board will show up as the string version of that distance
             board[x][y] = str(smallestDistance)
             return 'Treasure detected at a distance of %s from the sonar device.' % (smallestDistance)
         else:
+            #If the distance is not less than 10, than the function will show an X on the guessed coordinate on the board
             board[x][y] = 'X'
             return 'Sonar did not detect anything. All treasure chests out of range.'
 
+#The enterPlayerMove function collects the x and y coordinates for the players next move
+#prreviousMoves is a parameter that keeps track of the player previous moves that prevents them from entering the same coordinates twice
 def enterPlayerMove(previousMoves):
     # Let the player enter their move. Return a two-item list of int xy coordinates.
     print('Where do you want to drop the next sonar device? (0-59 0-14) (or type quit)')
+    #The while loop makes sure the sonar device isn't placed in the same spot twice and will ask the player continuously until a unquie coordinate is entered. 
     while True:
+        #Define the inputed coordinates as the players move for this round
         move = input()
+        #When a player enters quit it will terminate the program with the system exit function
         if move.lower() == 'quit':
             print('Thanks for playing!')
             sys.exit()
 
+        #Using the split function on move makes sure the x and y coordinate are seperate
         move = move.split()
+        #Use the length function to ensure that there aren't more than two coordinates given
+        #[0] and [1] represent the first and second values in the sequence which are the x then the y value
+        #Use the isdigit function make sure that numbers which entered as the coordinates. Both must be true
+        #Use the isOnBoard function to make sure the x and y values exist on the board.
         if len(move) == 2 and move[0].isdigit() and move[1].isdigit() and isOnBoard(int(move[0]), int(move[1])):
+            #Ensure that the current move does not already exist in the list of previous moves
             if [int(move[0]), int(move[1])] in previousMoves:
                 print('You already moved there.')
                 continue
+            #If this is a unique move that meets the four parameters, a two integer list of the x and y coordinates will be shown
             return [int(move[0]), int(move[1])]
-
+        #If at least one of the four parameters aren't met the while loop will start again and the player will need to enter a new move
         print('Enter a number from 0 to 59, a space, then a number from 0 to 14.')
 
 #define a function to display the game rules and examples to the player
