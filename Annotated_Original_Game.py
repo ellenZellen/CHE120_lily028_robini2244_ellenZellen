@@ -6,7 +6,7 @@ import random
 import sys
 #sys is needed for the exit() function, which stops any code in the line after it from running, stopping the program.
 import math
-#math is needed for the sprt() functoin, which is used when finding the closest treasure chest.
+#math is needed for the sprt() function, which is used when finding the closest treasure chest.
 
 def getNewBoard():
     # Create a new 60x15 board data structure.
@@ -84,7 +84,9 @@ def getRandomChests(numChests):#This function is to randomly generate the positi
     return chests
 
 #Lines 87- annotated by RI
-#The isOnBoard function uses the cooridines and the dimentions of the board to determine if they exist on the board. 
+#The isOnBoard function uses the cooridines and the dimentions of the board to determine if they exist on the board.
+
+#line 88-133 annotated by RI
 def isOnBoard(x, y):
     # Return True if the coordinates are on the board; otherwise, return False.
     #The and function and Boolean function make sure that both coordinates exist on the board.
@@ -152,6 +154,8 @@ def enterPlayerMove(previousMoves):
         #If at least one of the four parameters aren't met the while loop will start again and the player will need to enter a new move
         print('Enter a number from 0 to 59, a space, then a number from 0 to 14.')
 
+
+#line 139-263 annotated by EZ
 #define a function to display the game rules and examples to the player
 #this is a separated into a function so the main game flow stays clean and readable, and instructions are only shown if the user requests them
 def showInstructions():
