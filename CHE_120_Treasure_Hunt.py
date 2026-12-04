@@ -10,28 +10,38 @@ def getNewBoard():
     # Create a new 60x15 board data structure.
 
     choice = input ("Would you like to choose a map or have the map be randomly generated? Please input Choose/Random: ").lower()
+   #if the users input is not choose or random, the map will not be generated and they will recieve the response below. 
     while choice not in ("choose", "random"):
         choice = input ("Not a valid input. Please input one of Choose/Random: ").lower()
 
+    #if the player would like to choose the map, they will be given the map options and asked to pick one
     if choice == "choose":
         board_choice = input ("Which map would you like? Please input Ocean/Forest/Sky: ").lower()
 
+    #if the players input is not one of the map choices, the map will not be generated and they will recieve the response below. 
         while board_choice not in ("ocean","forest","sky"):
             board_choice = input ("Not a valid input. Please input one of Ocean/Forest/Sky: ").lower()
+            
+    #if the player would like the map to be randomized, the code will choose an option out of ocean, forest, or sky. 
     elif choice == "random":
         board_choice = random.choice(["ocean","forest","sky"])
 
 
+    # Three different characters are used for each map to make it more distinct and readable.
+
+    #Defines the characters that will make up the map for if the map chosen is ocean
     if board_choice == "ocean":
         char1 = "𓂁"
         char2 = "~" 
         char3= "-"
 
+    #Defines the characters that will make up the map for if the map chosen is forest
     elif board_choice == "forest":
         char1 = "↟" 
         char2 = "."  
         char3 = "_"
 
+    #Defines the characters that will make up the map for if the map chosen is sky. 
     else:
         char1 = "⋆"  
         char2 = "^" 
@@ -44,16 +54,17 @@ def getNewBoard():
         board.append([])
         #This for loop is used to add 15 single-character strings       
         for y in range(15): # Each list in the main list has 15 single-character strings.
-    # Use different characters for the ocean to make it more readable.
-    #Randomly choose one of the following characters to make a unique board
-            #If the return value of random.randint is 0, ~ will be used
-
+            
+    #Randomly choose one out of the three of the previously defined characters to make a unique board
+            
+            #If the return value of random.randint is 0, character 1 will be used
             randomize = random.randint(0,2)
             if randomize == 0:
                 board[x].append(char1)
-            #If the return value of random.randint is not 0, ` will be used
+            #If the return value of random.randint is 1, character 2 will be used
             elif randomize == 1:
                 board[x].append(char2)
+            #if the return value of random.randint is 2, character 3 will be used
             else: 
                 board[x].append(char3)
             
@@ -134,7 +145,7 @@ Press enter to continue...''')
 #pause program execution using input() without storing the return value in order to prevent the second half of the instructions from scrolling past too quickly.
 #so basically it gives the player time to read the first screen.
     input()
-#the  print the second part of the instructions explaining what happens when a chest is found 
+#prints the second part of the instructions explaining what happens when a chest is found 
 #other radar readings update to point to the closest chest and the max radar range (9 spaces)
     print('''When you drop a radar device directly on a chest, you retrieve it and the other
 radar devices update to show how far away the next nearest chest is. The chests
