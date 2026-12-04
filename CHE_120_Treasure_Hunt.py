@@ -1,3 +1,4 @@
+#Coded by LY
 import random
 #random is needed to generate random numbers to create the ocean wave pattern, and decide where the treasure chests are hidden on the board.
 import sys
@@ -100,7 +101,68 @@ def drawBoard(board):
     print('   ' + ('0123456789' * 6))
     print(tensDigitsLine)
 
-#used to test board printing (DELETE!!!!)
-if __name__ == "__main__":
-    gameBoard = getNewBoard()
-    drawBoard(gameBoard)
+#Coded by LY
+def showInstructions():
+    print('''Instructions:
+
+You are a treasure hunter. Your current mission is to use radar devices to find three 
+treasure chests within 8 minutes. But you only have 20 cheap radars that display distance, 
+not direction. 
+
+Thanks to your maps, you know that there are treasure chests hidden in the ocean,
+forest, and sky. It is up to you to choose which map you want to use. 
+
+Enter the coordinates to drop a radar device. The map will be marked with how far away 
+the nearest chest is, or an X if it is beyond the radar device's range. For example, 
+the C marks are where chests are. The radar device shows a 3 because the closest chest
+is 3 spaces away.
+
+1 2 3
+012345678901234567890123456789012
+
+ 0 --𓂁-~𓂁𓂁~~-𓂁-~𓂁~𓂁𓂁𓂁𓂁~-~~-~-𓂁~𓂁-𓂁- 0
+ 1 ~𓂁𓂁-𓂁-𓂁--𓂁-𓂁-𓂁~𓂁~-𓂁-~~-~~-~-𓂁𓂁~- 1
+ 2 -𓂁~C~-3~𓂁~-~𓂁C~~-𓂁--𓂁---~~-~~-𓂁𓂁 2
+ 3 -𓂁~~-~~𓂁~𓂁~-~~-~~~~~𓂁-~-𓂁-~𓂁~--- 3
+ 4 ~~--𓂁𓂁~𓂁𓂁~-𓂁𓂁C𓂁-𓂁𓂁𓂁-~~𓂁-𓂁𓂁~~-~𓂁𓂁 4
+
+012345678901234567890123456789012
+1 2 3
+(In the real game, the chests are not visible in the ocean.)
+
+Press enter to continue...''')
+#pause program execution using input() without storing the return value in order to prevent the second half of the instructions from scrolling past too quickly.
+#so basically it gives the player time to read the first screen.
+    input()
+#the  print the second part of the instructions explaining what happens when a chest is found 
+#other radar readings update to point to the closest chest and the max radar range (9 spaces)
+    print('''When you drop a radar device directly on a chest, you retrieve it and the other
+radar devices update to show how far away the next nearest chest is. The chests
+are beyond the range of the radar device on the left, so it shows an X.
+
+1 2 3
+012345678901234567890123456789012
+
+ 0 --𓂁-~𓂁𓂁~~-𓂁-~𓂁~𓂁𓂁𓂁𓂁~-~~-~-𓂁~𓂁-𓂁- 0
+ 1 ~𓂁𓂁-𓂁-𓂁--𓂁-𓂁-𓂁~𓂁~-𓂁-~~-~~-~-𓂁𓂁~- 1
+ 2 -𓂁~X~-7~𓂁~-~𓂁C~~-𓂁--𓂁---~~-~~-𓂁𓂁 2
+ 3 -𓂁~~-~~𓂁~𓂁~-~~-~~~~~𓂁-~-𓂁-~𓂁~--- 3
+ 4 ~~--𓂁𓂁~𓂁𓂁~-𓂁𓂁C𓂁-𓂁𓂁𓂁-~~𓂁-𓂁𓂁~~-~𓂁𓂁 4
+
+012345678901234567890123456789012
+1 2 3
+
+However, you have to be careful. There are also trashcans hidden in the ocean, forest, and sky 
+around the treasure chests. If you drop a radar on a trashcan, you must solve a math problem to
+continue. Hopefully you remember your derivatives and vectors! If you answer incorrectly, you will
+be given a hint. **(maybe you lose a radar if you answer incorrectly?)!! ASK TEAM. Be sure to solve
+the math probelms quickly, because the clock keeps ticking down while you are solving the problems.
+
+The treasure chests and trash cans don't move around. Radar devices can detect treasure chests
+up to a distance of 9 spaces. Try to collect all 3 chests before running out of radar devices or time. 
+
+Good luck!
+
+Press enter to continue...''')
+#here pause again so the player can finish reading before the actual game board is drawn
+    input()
