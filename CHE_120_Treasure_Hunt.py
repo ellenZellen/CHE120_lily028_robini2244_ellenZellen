@@ -180,6 +180,32 @@ Press enter to continue...''')
 #here pause again so the player can finish reading before the actual game board is drawn
     input()
 
+TOTAL_TIME = 48
+#The time function is the amount of time since the Unix epoch
+start_time = time.time()
+
+input("When your ready to begin, press ENTER")
+
+while True:
+    #The elaspsed time is the difference between the current and start time
+    elapsed_time = time.time() - start_time
+    #The amount of time a player has left is the difference between the total time and how much has passed already
+    remaining_time = TOTAL_TIME - elapsed_time
+
+    #If the time remaining reaches zero print the game over message
+    if remaining_time <= 0:
+        print("\nOut of Time :( Game Over.")
+        #Break ends the loop
+        break
+        #The exit function will terminate the program
+        sys.exit()
+    #The f string adds the values inside of a string
+    #The carriage return function moves the cursor to the beginning of the current line so each print statement overwrites the previous text.
+    #Use integer function so the secconds display as a whole integer
+    #The end function prevents the print function from adding a line at the end so the cursor stays in the same spot
+    #The flush function will force Python to push text to the screen every time the print function runs
+    print(f"\rTime remaining: {int(remaining_time)}s   ", end="", flush=True)
+
 # Coded by EZ
 def getRandomTrashcans(chests):
     # Generate 15 trash cans in total, ensuring 5 are placed around each treasure chest within the radar's range (max distance of 9)
