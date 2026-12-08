@@ -5,6 +5,8 @@ import sys
 #sys is needed for the exit() function, which stops any code in the line after it from running, stopping the program.
 import math
 #math is needed for the sprt() function, which is used when finding the closest treasure chest.
+import time
+#time is needed to run the time.time() function for the timer
 
 def getNewBoard():
     # Create a new 60x15 board data structure.
