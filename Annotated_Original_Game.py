@@ -83,7 +83,7 @@ def getRandomChests(numChests):#This function is to randomly generate the positi
             chests.append(newChest)
     return chests
 
-#Lines 87- annotated by RI
+#Lines 87-155 annotated by RI
 #The isOnBoard function uses the cooridines and the dimentions of the board to determine if they exist on the board.
 
 #line 88-133 annotated by RI
@@ -155,7 +155,7 @@ def enterPlayerMove(previousMoves):
         print('Enter a number from 0 to 59, a space, then a number from 0 to 14.')
 
 
-#line 139-263 annotated by EZ
+#line 159-285 annotated by EZ
 #define a function to display the game rules and examples to the player
 #this is a separated into a function so the main game flow stays clean and readable, and instructions are only shown if the user requests them
 def showInstructions():
